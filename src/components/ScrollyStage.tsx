@@ -144,8 +144,7 @@ export function ScrollyStage({
                   <SafeImage
                     src={heroSrc}
                     alt={`Ford Focus RS 2018 ${selectedColor.name}`}
-                    className="h-full w-full object-cover"
-                    style={{objectPosition: '62% 52%'}}
+                    className="h-full w-full object-cover object-[70%_48%] md:object-[62%_52%]"
                   />
                 </motion.div>
               </AnimatePresence>
@@ -165,14 +164,14 @@ export function ScrollyStage({
           </>
         )}
 
-        {/* Measured contrast scrims adapted to Light vs Dark studio */}
+        {/* Measured contrast scrims adapted to Light vs Dark studio and narrow mobile screens */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#f4f5f7]/88 via-[#f4f5f7]/35 to-transparent dark:from-[#0a0a0c]/88 dark:via-[#0a0a0c]/32 dark:to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#f4f5f7] via-transparent to-[#f4f5f7]/30 dark:from-[#0a0a0c] dark:via-transparent dark:to-[#0a0a0c]/25"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#f4f5f7] via-[#f4f5f7]/45 to-[#f4f5f7]/25 md:via-transparent dark:from-[#0a0a0c] dark:via-[#0a0a0c]/42 dark:to-[#0a0a0c]/25 md:dark:via-transparent"
         />
         <motion.div
           aria-hidden="true"

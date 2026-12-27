@@ -81,10 +81,10 @@ export function AeroSection({t}: AeroSectionProps) {
                     transition={SPRING_TACTILE}
                     aria-label={spot.title}
                     aria-expanded={isActive}
-                    className={`relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border text-[12px] font-medium transition-colors duration-150 md:h-10 md:w-10 ${
+                    className={`relative flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border text-[10px] font-medium transition-colors duration-150 sm:h-8 sm:w-8 sm:text-[11px] md:h-10 md:w-10 md:text-[12px] ${
                       isActive
                         ? 'border-[var(--accent-color)] bg-[var(--accent-color)] text-white shadow-[0_0_24px_rgba(0,168,232,0.45)]'
-                        : 'border-white/70 bg-[#0a0a0c]/82 text-white backdrop-blur-sm hover:border-[#00a8e8]'
+                        : 'border-white/75 bg-[#0a0a0c]/85 text-white backdrop-blur-sm hover:border-[#00a8e8]'
                     }`}
                   >
                     <span className="font-mono-tabular">{spot.number}</span>
@@ -146,17 +146,17 @@ export function AeroSection({t}: AeroSectionProps) {
                   key={spot.id}
                   type="button"
                   onClick={() => setActiveId(spot.id)}
-                  className={`flex min-h-[54px] cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors duration-150 md:px-5 ${
+                  className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-2 px-3 py-2.5 text-left transition-colors duration-150 md:min-h-[54px] md:gap-3 md:px-5 md:py-3 ${
                     isActive
                       ? 'bg-[var(--accent-color)]/10 text-[#0f131a] dark:text-white'
                       : 'bg-white text-[#4d5666] hover:bg-black/[0.03] dark:bg-[#0e0f13] dark:text-[#9fa6b2] dark:hover:bg-white/[0.04] dark:hover:text-white'
                   }`}
                 >
-                  <div className="min-w-0">
-                    <span className="font-mono-tabular mr-2 text-[11px] text-[var(--accent-color)]">
+                  <div className="flex min-w-0 items-center">
+                    <span className="font-mono-tabular mr-1.5 text-[11px] text-[var(--accent-color)] shrink-0">
                       0{spot.number}
                     </span>
-                    <span className="truncate text-[13px] font-medium">{spot.title}</span>
+                    <span className="truncate text-[12px] font-medium sm:text-[13px]">{spot.title}</span>
                   </div>
                   <Plus
                     className={`h-3.5 w-3.5 shrink-0 transition-transform duration-150 ${

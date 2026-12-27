@@ -10,6 +10,7 @@ interface SpecsFooterSectionProps {
   onRestart: () => void;
   onOpenGallery: () => void;
   onNavigate: (id: string) => void;
+  onPreview404?: () => void;
   t: TranslationContent;
 }
 
@@ -18,12 +19,13 @@ export function SpecsFooterSection({
   onRestart,
   onOpenGallery,
   onNavigate,
+  onPreview404,
   t,
 }: SpecsFooterSectionProps) {
   return (
     <section
       id="especificaciones"
-      className="relative w-full bg-[#ebedf2] px-6 pt-24 pb-20 transition-colors duration-300 dark:bg-[#0a0a0c] hairline-t md:px-10 md:pt-32 md:pb-16"
+      className="relative w-full bg-[#ebedf2] px-5 pt-20 pb-24 transition-colors duration-300 dark:bg-[#0a0a0c] hairline-t sm:px-6 md:px-10 md:pt-32 md:pb-16"
     >
       <div className="mx-auto w-full max-w-[1440px]">
         {/* Interactive 2.3L EcoBoost Engine Sound Synthesizer */}
@@ -32,12 +34,12 @@ export function SpecsFooterSection({
           whileInView={{opacity: 1, y: 0}}
           viewport={VIEWPORT_ONCE}
           transition={{duration: 0.6, ease: EASE_OUT_EXPO}}
-          className="mb-20"
+          className="mb-16 sm:mb-20"
         >
           <EngineSoundCard t={t} />
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <motion.div
             initial={{opacity: 0, y: 20}}
             whileInView={{opacity: 1, y: 0}}
@@ -131,7 +133,7 @@ export function SpecsFooterSection({
             <span>{selectedColor.name}</span>
           </div>
 
-          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6">
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <button type="button" onClick={() => onNavigate('motor')} className="cursor-pointer transition-colors hover:text-[#0f131a] dark:hover:text-white">
               {t.nav.motor}
             </button>
@@ -147,6 +149,15 @@ export function SpecsFooterSection({
             <button type="button" onClick={() => onNavigate('cabina')} className="cursor-pointer transition-colors hover:text-[#0f131a] dark:hover:text-white">
               {t.nav.cabin}
             </button>
+            {onPreview404 && (
+              <button
+                type="button"
+                onClick={onPreview404}
+                className="font-mono-tabular cursor-pointer transition-colors hover:text-[var(--accent-color)]"
+              >
+                404
+              </button>
+            )}
           </nav>
         </footer>
       </div>

@@ -75,7 +75,7 @@ export function DriveModesSection({t}: DriveModesSectionProps) {
           <div
             role="tablist"
             aria-label={t.drive.kicker}
-            className="inline-flex w-full flex-wrap gap-1 border border-white/15 bg-[#0e1015]/90 p-1 backdrop-blur-md sm:w-auto sm:flex-nowrap"
+            className="grid w-full grid-cols-2 gap-1 border border-white/15 bg-[#0e1015]/90 p-1 backdrop-blur-md sm:inline-flex sm:w-auto sm:flex-nowrap"
           >
             {DRIVE_MODE_SPECS.map((mode) => {
               const isSelected = mode.id === selectedId;

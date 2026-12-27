@@ -18,11 +18,18 @@ import {SpecsFooterSection} from './components/SpecsFooterSection';
 import {GalleryModal} from './components/GalleryModal';
 import {EasterEggModal} from './components/EasterEggModal';
 import {FloatingControls} from './components/FloatingControls';
+import {NotFoundView} from './components/NotFoundView';
+
+function is404Route() {
+  const hash = window.location.hash.toLowerCase();
+  return hash === '#404' || hash === '#/404';
+}
 
 export default function App() {
   const lenisRef = useRef<Lenis | null>(null);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [easterEggOpen, setEasterEggOpen] = useState(false);
+  const [show404, setShow404] = useState(() => is404Route());
   const [isDark, setIsDark] = useState(true);
   const [language, setLanguage] = useState<LanguageCode>('es');
   const [colorId, setColorId] = useState<CarColorId>('nitrous-blue');
@@ -31,6 +38,12 @@ export default function App() {
   const t = TRANSLATIONS[language];
   const driftCopy = DRIFT_REEL_COPY[language];
   const easterEggCopy = EASTER_EGG_COPY[language];
+
+  useEffect(() => {
+    const onHashChange = () => setShow404(is404Route());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -50,6 +63,7 @@ export default function App() {
   }, [language]);
 
   useEffect(() => {
+    if (show404) return;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
@@ -74,7 +88,7 @@ export default function App() {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [show404]);
 
   useEffect(() => {
     if (!lenisRef.current) return;
@@ -102,6 +116,28 @@ export default function App() {
       element.scrollIntoView({behavior: 'smooth', block: 'start'});
     }
   }, []);
+
+  const open404 = () => {
+    window.location.hash = '#/404';
+    setShow404(true);
+    window.scrollTo(0, 0);
+  };
+
+  const backHomeFrom404 = () => {
+    if (window.location.hash) {
+      window.history.pushState('', document.title, window.location.pathname + window.location.search);
+    }
+    setShow404(false);
+    window.scrollTo(0, 0);
+  };
+
+  if (show404) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <NotFoundView onBackHome={backHomeFrom404} />
+      </MotionConfig>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -152,6 +188,7 @@ export default function App() {
             onRestart={() => scrollToSection('hero')}
             onOpenGallery={() => setGalleryOpen(true)}
             onNavigate={scrollToSection}
+            onPreview404={open404}
             t={t}
           />
         </main>

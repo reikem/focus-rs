@@ -139,8 +139,8 @@ export function OrbitRotationSection({
 
           {/* Interactive scrubber + angle quick-jumps */}
           <div className="hairline-t bg-white px-5 py-5 dark:bg-[#111216] sm:px-7">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex flex-1 items-center gap-4">
+            <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
                 <label
                   htmlFor="orbit-scrubber"
                   className="text-[12px] font-medium text-[#5d6676] dark:text-[#9fa6b2] whitespace-nowrap"
@@ -160,7 +160,7 @@ export function OrbitRotationSection({
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
                 {views.map((view) => {
                   const isCurrent = Math.abs(activeAngle - view.angle) < 40;
                   return (

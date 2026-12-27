@@ -33,7 +33,7 @@ export function EngineSection({t}: EngineSectionProps) {
         </motion.div>
 
         {/* Key performance metrics strip over dark zoomed EcoBoost photo */}
-        <div className="mt-14 grid grid-cols-1 gap-px bg-white/12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-px bg-white/12 sm:mt-14 lg:grid-cols-4">
           {ENGINE_METRIC_NUMBERS.map((metric, idx) => {
             const copy = t.engine.metrics[idx];
             return (
@@ -47,19 +47,19 @@ export function EngineSection({t}: EngineSectionProps) {
                   delay: idx * 0.06,
                   ease: EASE_OUT_EXPO,
                 }}
-                className="flex flex-col justify-between bg-[#0a0a0c]/84 p-7 backdrop-blur-md md:p-8"
+                className="flex flex-col justify-between bg-[#0a0a0c]/84 p-4 sm:p-7 md:p-8 backdrop-blur-md"
               >
-                <div className="flex items-baseline gap-1.5">
-                  <span className="font-mono-tabular text-[clamp(2.25rem,3.2vw,3rem)] leading-none font-medium tracking-[-0.03em] text-white">
+                <div className="flex flex-wrap items-baseline gap-1 sm:gap-1.5">
+                  <span className="font-mono-tabular text-[clamp(1.65rem,3.2vw,3rem)] leading-none font-medium tracking-[-0.03em] text-white">
                     {metric.value}
                   </span>
-                  <span className="font-mono-tabular text-[14px] font-medium text-[#38bdf8]">
+                  <span className="font-mono-tabular text-[12px] font-medium text-[#38bdf8] sm:text-[14px]">
                     {metric.unit}
                   </span>
                 </div>
-                <div className="mt-6">
-                  <p className="text-[14px] font-medium text-white">{copy.label}</p>
-                  <p className="mt-1 text-[13px] leading-[1.55] text-[#9fa6b2]">
+                <div className="mt-4 sm:mt-6">
+                  <p className="text-[13px] font-medium text-white sm:text-[14px]">{copy.label}</p>
+                  <p className="mt-1 text-[11.5px] leading-[1.45] text-[#9fa6b2] sm:text-[13px] sm:leading-[1.55]">
                     {copy.detail}
                   </p>
                 </div>

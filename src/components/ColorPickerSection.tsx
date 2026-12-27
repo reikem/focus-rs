@@ -69,15 +69,15 @@ export function ColorPickerSection({
               </AnimatePresence>
 
               {/* Quiet lower metadata caption */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-5 sm:p-7">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3.5 sm:p-7">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 text-white">
                   <div>
-                    <p className="text-[12px] text-white/75">{t.colors.activeLabel}</p>
-                    <p className="font-display text-[22px] font-semibold tracking-[-0.02em]">
+                    <p className="text-[11px] text-white/75 sm:text-[12px]">{t.colors.activeLabel}</p>
+                    <p className="font-display text-[17px] font-semibold tracking-[-0.02em] sm:text-[22px]">
                       {selectedColor.name}
                     </p>
                   </div>
-                  <p className="font-mono-tabular text-[12px] text-white/80">
+                  <p className="font-mono-tabular text-[11px] text-white/80 sm:text-[12px]">
                     {t.colors.finishes[selectedColor.finish]} · {selectedColor.code}
                   </p>
                 </div>

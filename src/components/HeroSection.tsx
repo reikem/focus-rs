@@ -27,7 +27,7 @@ export function HeroSection({
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between px-6 pt-24 pb-10 md:px-10 md:pt-28 md:pb-12"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between px-5 pt-24 pb-20 sm:px-6 sm:pb-12 md:px-10 md:pt-28"
     >
       <div className="flex-1" />
 
@@ -39,7 +39,7 @@ export function HeroSection({
           initial={{opacity: 0, y: 14}}
           animate={{opacity: 1, y: 0}}
           transition={{duration: 0.55, delay: 0.08, ease: EASE_OUT_EXPO}}
-          className="mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-medium text-[#4d5666] dark:text-[#9fa6b2]"
+          className="mb-3.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-medium text-[#4d5666] sm:mb-5 sm:gap-x-2.5 sm:text-[13px] dark:text-[#9fa6b2]"
         >
           <span className="text-[var(--accent-color)]">{t.hero.edition}</span>
           <span aria-hidden="true">·</span>
@@ -58,7 +58,7 @@ export function HeroSection({
           initial={{opacity: 0, y: 20}}
           animate={{opacity: 1, y: 0}}
           transition={{duration: 0.65, delay: 0.16, ease: EASE_OUT_EXPO}}
-          className="font-display text-balance max-w-[13ch] text-[clamp(2.75rem,5.8vw,5.25rem)] leading-[0.98] font-semibold tracking-[-0.03em] text-[#0f131a] dark:text-white"
+          className="font-display text-balance max-w-[13ch] text-[clamp(2.4rem,5.8vw,5.25rem)] leading-[0.98] font-semibold tracking-[-0.03em] text-[#0f131a] dark:text-white"
         >
           <button
             type="button"
@@ -74,7 +74,7 @@ export function HeroSection({
           initial={{opacity: 0, y: 16}}
           animate={{opacity: 1, y: 0}}
           transition={{duration: 0.6, delay: 0.26, ease: EASE_OUT_EXPO}}
-          className="mt-5 max-w-[44ch] text-[15px] leading-[1.65] text-[#2d3543] dark:text-[#c7ccd4] md:text-[16px]"
+          className="mt-4 max-w-[44ch] text-[14px] leading-[1.6] text-[#2d3543] sm:mt-5 sm:text-[15px] sm:leading-[1.65] md:text-[16px] dark:text-[#c7ccd4]"
         >
           {t.hero.description}
         </motion.p>
@@ -87,7 +87,7 @@ export function HeroSection({
         animate={{opacity: 1, y: 0}}
         transition={{duration: 0.55, delay: 0.38, ease: EASE_OUT_EXPO}}
         style={{opacity: opacityContent}}
-        className="mx-auto flex w-full max-w-[1440px] items-end justify-between gap-6"
+        className="mx-auto flex w-full max-w-[1440px] items-end justify-between gap-4 pr-28 sm:gap-6 sm:pr-0"
       >
         <div className="hidden items-center gap-6 text-[13px] text-[#4d5666] dark:text-[#9fa6b2] sm:flex">
           <div>
@@ -117,10 +117,9 @@ export function HeroSection({
           onClick={onScrollNext}
           whileTap={{scale: 0.97}}
           transition={TRANSITION_FAST}
-          className="group ml-auto flex min-h-[44px] cursor-pointer items-center gap-3 text-[13px] font-medium text-[#2d3543] transition-colors duration-150 hover:text-[#0f131a] dark:text-[#d2d7df] dark:hover:text-white"
+          className="group flex min-h-[44px] cursor-pointer items-center gap-2.5 text-[13px] font-medium text-[#2d3543] transition-colors duration-150 hover:text-[#0f131a] sm:ml-auto sm:gap-3 dark:text-[#d2d7df] dark:hover:text-white"
         >
-          <span className="whitespace-nowrap">{t.hero.scrollPrompt}</span>
-          <span className="flex h-9 w-9 items-center justify-center border border-black/20 bg-white/60 transition-colors duration-150 group-hover:border-[var(--accent-color)] dark:border-white/20 dark:bg-white/[0.04]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-black/20 bg-white/70 transition-colors duration-150 group-hover:border-[var(--accent-color)] sm:order-2 dark:border-white/20 dark:bg-white/[0.04]">
             <motion.span
               animate={{y: [0, 3, 0]}}
               transition={{duration: 2.2, repeat: Infinity, ease: 'easeInOut'}}
@@ -129,6 +128,7 @@ export function HeroSection({
               <ArrowDown className="h-4 w-4" strokeWidth={1.75} />
             </motion.span>
           </span>
+          <span className="whitespace-nowrap sm:order-1">{t.hero.scrollPrompt}</span>
         </motion.button>
       </motion.div>
     </section>

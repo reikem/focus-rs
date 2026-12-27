@@ -294,48 +294,48 @@ export function DriftMotionSection({
               </>
             )}
 
-            {/* Measured contrast scrim */}
+            {/* Measured contrast scrim (desktop overlay) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0a0c]/88 via-transparent to-[#0a0a0c]/25"
+              className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-[#0a0a0c]/88 via-transparent to-[#0a0a0c]/20 sm:block"
             />
+          </div>
 
-            {/* Live animated telemetry strip along bottom */}
-            <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 p-5 sm:p-8">
-              <div className="flex items-center gap-6 sm:gap-10">
-                <div>
-                  <span className="font-mono-tabular block text-[26px] leading-none font-medium text-white sm:text-[34px]">
-                    {speed}
-                  </span>
-                  <span className="mt-1 block text-[11px] text-[#9fa6b2]">
-                    {copy.speedLabel} · km/h
-                  </span>
-                </div>
-                <span aria-hidden="true" className="h-8 w-px bg-white/15" />
-                <div>
-                  <span className="font-mono-tabular block text-[26px] leading-none font-medium text-[#38bdf8] sm:text-[34px]">
-                    {slipAngle}°
-                  </span>
-                  <span className="mt-1 block text-[11px] text-[#9fa6b2]">{copy.angleLabel}</span>
-                </div>
-                <span aria-hidden="true" className="h-8 w-px bg-white/15" />
-                <div>
-                  <span className="font-mono-tabular block text-[26px] leading-none font-medium text-white sm:text-[34px]">
-                    {gear}
-                  </span>
-                  <span className="mt-1 block text-[11px] text-[#9fa6b2]">{copy.gearLabel}</span>
-                </div>
+          {/* Live animated telemetry strip: clean footer bar on mobile, overlay on desktop */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 bg-[#101218] p-4 sm:border-t-0 sm:bg-gradient-to-t sm:from-[#0a0a0c]/90 sm:to-transparent sm:p-7 sm:absolute sm:inset-x-0 sm:bottom-0">
+            <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-start sm:gap-10">
+              <div>
+                <span className="font-mono-tabular block text-[22px] leading-none font-medium text-white sm:text-[34px]">
+                  {speed}
+                </span>
+                <span className="mt-1 block text-[11px] text-[#9fa6b2]">
+                  {copy.speedLabel} · km/h
+                </span>
               </div>
-
-              <button
-                type="button"
-                onClick={onTriggerEasterEgg}
-                className="inline-flex cursor-pointer items-center gap-2 text-[12px] text-[#c7ccd4] transition-colors hover:text-[#38bdf8]"
-              >
-                <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} />
-                <span className="hidden sm:inline">{copy.hint}</span>
-              </button>
+              <span aria-hidden="true" className="h-7 w-px bg-white/15" />
+              <div>
+                <span className="font-mono-tabular block text-[22px] leading-none font-medium text-[#38bdf8] sm:text-[34px]">
+                  {slipAngle}°
+                </span>
+                <span className="mt-1 block text-[11px] text-[#9fa6b2]">{copy.angleLabel}</span>
+              </div>
+              <span aria-hidden="true" className="h-7 w-px bg-white/15" />
+              <div>
+                <span className="font-mono-tabular block text-[22px] leading-none font-medium text-white sm:text-[34px]">
+                  {gear}
+                </span>
+                <span className="mt-1 block text-[11px] text-[#9fa6b2]">{copy.gearLabel}</span>
+              </div>
             </div>
+
+            <button
+              type="button"
+              onClick={onTriggerEasterEgg}
+              className="hidden cursor-pointer items-center gap-2 text-[12px] text-[#c7ccd4] transition-colors hover:text-[#38bdf8] sm:inline-flex"
+            >
+              <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>{copy.hint}</span>
+            </button>
           </div>
         </div>
       </div>
