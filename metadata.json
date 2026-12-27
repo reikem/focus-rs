@@ -1,0 +1,6 @@
+{
+  "name": "Ford Focus RS 2018",
+  "description": "Experiencia editorial interactiva de scrollytelling para el Ford Focus RS 2018 en Nitrous Blue: motor 2.3L EcoBoost, aerodinámica, tracción AWD con Drift Mode y cabina Recaro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
